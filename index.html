@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Accessible Photo Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    #gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    figure {
+      width: 200px;
+      text-align: center;
+      padding: 10px;
+      border: 2px solid transparent;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Accessible Photo Gallery</h1>
+  <div id="gallery">
+    <figure>
+      <img src="sunset.jpg" alt="Beautiful sunset over the sea">
+      <figcaption>Sunset</figcaption>
+    </figure>
+    <figure>
+      <img src="snow.jpg" alt="Mountain covered with snow">
+      <figcaption>Mountain</figcaption>
+    </figure>
+    <figure>
+      <img src="GreenTree.jpg" alt="Green forest with tall trees">
+      <figcaption>Forest</figcaption>
+    </figure>
+    <figure>
+      <img src="Tower.jpg" alt="City skyline at night">
+      <figcaption>City</figcaption>
+    </figure>
+    <figure>
+      <img src="Flowers17.jpg" alt="Colorful flowers in a garden">
+      <figcaption>Flowers</figcaption>
+    </figure>
+    <figure>
+      <img src="Beach.jpg" alt="Beach with white sand">
+      <figcaption>Beach</figcaption>
+    </figure>
+  </div>
+
+  <script>
+    // Event on page load
+    window.onload = addTabFocus;
+
+    function addTabFocus() {
+      let figures = document.querySelectorAll("figure");
+      for (let i = 0; i < figures.length; i++) {
+        figures[i].setAttribute("tabindex", i + 1); // إضافة tabindex
+        console.log("Tabindex added to figure " + (i+1));
+
+        // Mouse events
+        figures[i].addEventListener("mouseover", function() {
+          this.style.border = "2px solid blue";
+        });
+        figures[i].addEventListener("mouseleave", function() {
+          this.style.border = "2px solid transparent";
+        });
+
+        // Keyboard focus events
+        figures[i].addEventListener("focus", function() {
+          this.style.backgroundColor = "lightyellow";
+        });
+        figures[i].addEventListener("blur", function() {
+          this.style.backgroundColor = "transparent";
+        });
+      }
+    }
+  </script>
+</body>
+</html>
